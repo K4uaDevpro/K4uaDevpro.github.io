@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fastbus — Transporte coletivo sofisticado</title>
+  <meta name="description" content="Fastbus: o novo padrão de transporte coletivo sofisticado, rápido e sustentável." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Paleta inspirada nas cores do Canva */
+      --primary: #00C4CC;    /* turquesa Canva */
+      --primary-dark: #008B90;
+      --navy: #0F1A2B;       /* azul bem escuro para contraste */
+      --ink: #222;           /* texto principal */
+      --muted: #6B7280;      /* texto secundário */
+      --bg: #F7FAFC;         /* fundo claro */
+      --white: #FFFFFF;
+      --accent: #7C3AED;     /* roxo de destaque moderno */
+      --success: #10B981;    /* verde suave */
+      --warning: #F59E0B;    /* amarelo suave */
+      --shadow: 0 10px 25px rgba(15, 26, 43, 0.12);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(180deg, var(--white), rgba(255,255,255,0.9));
+      backdrop-filter: saturate(120%) blur(8px);
+      border-bottom: 1px solid rgba(15,26,43,0.06);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--navy);
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: radial-gradient(110% 110% at 20% 20%, var(--primary) 0%, #4BE4E9 40%, var(--primary-dark) 100%);
+      box-shadow: 0 8px 24px rgba(0, 196, 204, 0.35);
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .menu a {
+      font-weight: 600;
+      color: var(--ink);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .menu a:hover {
+      background: rgba(15,26,43,0.06);
+      text-decoration: none;
+    }
+
+    .cta {
+      background: var(--primary);
+      color: var(--navy);
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,196,204,0.35);
+      border: 1px solid rgba(15,26,43,0.08);
+    }
+
+    .cta:hover {
+      background: #13D5DB;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      padding: 40px 20px 20px;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, var(--white), #F4FEFF);
+      border: 1px solid rgba(15,26,43,0.06);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin: 0 0 12px 0;
+      color: var(--navy);
+    }
+
+    .hero p.lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      border: 1px solid rgba(15,26,43,0.08);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-primary:hover { filter: brightness(1.1); }
+
+    .btn-ghost {
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    .hero-aside {
+      background: linear-gradient(160deg, var(--navy), #16263D 50%, #1F2F4A 100%);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-aside::after {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto auto;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(closest-side, rgba(0,196,204,0.35), transparent 60%);
+      transform: rotate(25deg);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat .num { font-size: 1.4rem; font-weight: 700; }
+    .stat .label { font-size: 0.85rem; color: #D6E0F0; }
+
+    /* Features */
+    .section {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .section h2 {
+      font-size: 1.8rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .section p.sub {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border: 1px solid rgba(15,26,43,0.08);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--navy);
+      background: radial-gradient(105% 105% at 25% 25%, var(--primary) 0%, #4BE4E9 50%, var(--primary-dark) 100%);
+      box-shadow: 0 10px 18px rgba(0,196,204,0.3);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .feature-card h3 { margin: 6px 0 6px; font-size: 1.05rem; color: var(--navy); }
+    .feature-card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Planos */
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .plan {
+      background: var(--white);
+      border: 1px solid rgba(15,26,43,0.08);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .plan.recommended {
+      border: 2px solid var(--primary);
+      box-shadow: 0 20px 40px rgba(0,196,204,0.18);
+      transform: translateY(-4px);
+    }
+
+    .price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .price .val { font-size: 1.8rem; font-weight: 700; color: var(--navy); }
+    .price .per { color: var(--muted); }
+
+    .benefits { display: grid; gap: 8px; margin: 12px 0 16px; }
+    .benefits li { list-style: none; display: flex; gap: 8px; align-items: flex-start; }
+    .badge {
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: var(--navy);
+      background: #E6FCFE;
+      border: 1px solid rgba(0,196,204,0.3);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    /* Rotas */
+    .routes {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+    }
+    .map {
+      background: linear-gradient(180deg, #E8F7F9, #FFFFFF);
+      border: 1px solid rgba(15,26,43,0.08);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      min-height: 280px;
+      position: relative;
+      overflow: hidden;
+    }
+    .node {
+      position: absolute;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(124,58,237,0.12);
+    }
+    .node.green { background: var(--success); box-shadow: 0 0 0 6px rgba(16,185,129,0.12); }
+    .node.teal { background: var(--primary); box-shadow: 0 0 0 6px rgba(0,196,204,0.12); }
+
+    .legend {
+      background: var(--white);
+      border: 1px solid rgba(15,26,43,0.08);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: grid; gap: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .legend li { list-style: none; display: flex; gap: 10px; align-items: center; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.teal { background: var(--primary); }
+    .dot.accent { background: var(--accent); }
+    .dot.green { background: var(--success); }
+
+    /* Newsletter */
+    .newsletter {
+      background: linear-gradient(180deg, var(--navy), #14243A);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      color: var(--white);
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .newsletter input, .newsletter button {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .newsletter input {
+      background: rgba(255,255,255,0.08);
+      color: var(--white);
+    }
+    .newsletter button {
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--navy);
+      box-shadow: 0 8px 20px rgba(0,196,204,0.3);
+      cursor: pointer;
+    }
+    .newsletter button:hover { filter: brightness(1.05); }
+
+    /* Footer */
+    .footer {
+      margin-top: 40px;
+      background: var(--white);
+      border-top: 1px solid rgba(15,26,43,0.08);
+    }
+    .footer .inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 18px;
+    }
+    .small { color: var(--muted); font-size: 0.9rem; }
+
+    /* Responsivo */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; }
+      .routes { grid-template-columns: 1fr; }
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .plans { grid-template-columns: 1fr; }
+      .newsletter { grid-template-columns: 1fr; }
+      .footer .inner { grid-template-columns: 1fr; }
+      .menu { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" aria-label="Topo do site">
+    <nav class="nav">
+      <div class="brand">
+        
+        <span>Fastbus</span>
+      </div>
+      <div class="menu" aria-label="Menu principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#rotas">Rotas</a>
+        <a href="#planos">Planos</a>
+        <a href="#contato">Contato</a>
+        <a class="cta" href="#comprar">Comprar passe</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="sobre">
+      <div class="hero-card">
+        <h1>Transporte coletivo sofisticado, rápido e humano</h1>
+        <p class="lead">O Fastbus redefine a mobilidade urbana com frota premium, rotas inteligentes e um cuidado que você percebe ao embarcar.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="btnExplorar">Explorar rotas</button>
+          <button class="btn btn-ghost" id="btnAssinar">Assinar agora</button>
+        </div>
+        <div class="stat-grid" aria-label="Indicadores">
+          <div class="stat">
+            <div class="num">8 min</div>
+            <div class="label">Média de espera</div>
+          </div>
+          <div class="stat">
+            <div class="num">92%</div>
+            <div class="label">Pontualidade</div>
+          </div>
+          <div class="stat">
+            <div class="num">CO₂ -35%</div>
+            <div class="label">Emissão reduzida</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-aside" aria-label="Ilustração Fastbus">
+        <div style="text-align:center; max-width: 380px;">
+          <h3 style="margin:0 0 6px;">Experiência premium</h3>
+          <p style="color:#D6E0F0">Wi‑Fi veloz, assentos ergonômicos, ar‑condicionado inteligente e pagamento por aproximação.</p>
+          <div style="margin-top:16px; display:flex; gap:10px; justify-content:center;">
+            <span class="badge">Wi‑Fi 5G</span>
+            <span class="badge">NFC</span>
+            <span class="badge">E‑bus</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <h2>Diferenciais</h2>
+      <p class="sub">Tudo pensado para você chegar bem e a tempo, sem abrir mão de conforto.</p>
+
+      <div class="features" role="list">
+        <article class="feature-card" role="listitem">
+          <div class="icon">⏱️</div>
+          <h3>Rotas dinâmicas</h3>
+          <p>Algoritmos ajustam trajetos em tempo real conforme demanda e trânsito.</p>
+        </article>
+        <article class="feature-card" role="listitem">
+          <div class="icon">💺</div>
+          <h3>Conforto premium</h3>
+          <p>Assentos com maior espaço, iluminação suave e vibração reduzida.</p>
+        </article>
+        <article class="feature-card" role="listitem">
+          <div class="icon">🔋</div>
+          <h3>Frota elétrica</h3>
+          <p>Menos ruído e emissões, mais eficiência e sustentabilidade urbana.</p>
+        </article>
+        <article class="feature-card" role="listitem">
+          <div class="icon">📱</div>
+          <h3>App intuitivo</h3>
+          <p>Compra de passes, QR de embarque e suporte 24/7 na palma da mão.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="rotas">
+      <h2>Rotas em destaque</h2>
+      <p class="sub">Principais ligações urbanas com horários reforçados nos picos.</p>
+
+      <div class="routes">
+        <div class="map" aria-label="Mapa simplificado">
+          <!-- Nós ilustrativos -->
+          <div class="node teal" style="left:12%; top:18%;"></div>
+          <div class="node accent" style="left:38%; top:36%;"></div>
+          <div class="node green" style="left:64%; top:28%;"></div>
+          <div class="node teal" style="left:22%; top:68%;"></div>
+          <div class="node accent" style="left:58%; top:64%;"></div>
+          <div class="node green" style="left:80%; top:70%;"></div>
+          <!-- Linhas (CSS só decorativo) -->
+          <svg viewBox="0 0 100 60" preserveAspectRatio="none" style="position:absolute; inset:0; width:100%; height:100%;">
+            <polyline points="12,10 38,22 64,17" fill="none" stroke="#00C4CC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline points="22,40 58,38 80,42" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <ul class="legend" aria-label="Legenda de rotas">
+          <li><span class="dot teal"></span> <strong>Linha Turquesa:</strong> Centro ↔️ Av. Paulista ↔️ Itaim</li>
+          <li><span class="dot accent"></span> <strong>Linha Roxa:</strong> Pinheiros ↔️ Vila Olímpia ↔️ Moema</li>
+          <li><span class="dot green"></span> <strong>Linha Verde:</strong> Bela Vista ↔️ Liberdade ↔️ Aclimação</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="planos">
+      <h2>Planos</h2>
+      <p class="sub">Escolha o passe que combina com seu ritmo.</p>
+
+      <div class="plans">
+        <div class="plan">
+          <span class="badge">Essencial</span>
+          <div class="price">
+            <div class="val">R$ 89</div>
+            <div class="per">/ mês</div>
+          </div>
+          <ul class="benefits">
+            <li>• 2 embarques/dia</li>
+            <li>• Wi‑Fi e NFC</li>
+            <li>• Suporte básico</li>
+          </ul>
+          <button class="btn btn-ghost">Selecionar</button>
+        </div>
+
+        <div class="plan recommended">
+          <span class="badge">Recomendado</span>
+          <div class="price">
+            <div class="val">R$ 149</div>
+            <div class="per">/ mês</div>
+          </div>
+          <ul class="benefits">
+            <li>• 4 embarques/dia</li>
+            <li>• Prioridade no pico</li>
+            <li>• Suporte 24/7</li>
+          </ul>
+          <button class="btn btn-primary">Assinar Fast+</button>
+        </div>
+
+        <div class="plan">
+          <span class="badge">Corporativo</span>
+          <div class="price">
+            <div class="val">Sob consulta</div>
+            <div class="per"></div>
+          </div>
+          <ul class="benefits">
+            <li>• Rotas dedicadas</li>
+            <li>• Faturamento mensal</li>
+            <li>• Relatórios de uso</li>
+          </ul>
+          <button class="btn btn-ghost">Falar com vendas</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <h2>Contato</h2>
+      <p class="sub">Quer sugerir uma rota ou tirar dúvidas? Fale com a gente.</p>
+
+      <div class="newsletter" role="form">
+        <div>
+          <h3 style="margin:0 0 8px;">Receba novidades do Fastbus</h3>
+          <p class="small">Assine nossa newsletter e fique por dentro de novas linhas, horários e benefícios.</p>
+        </div>
+        <form id="formNewsletter" aria-label="Formulário de newsletter">
+          <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required aria-label="Email" />
+          <div style="height:10px"></div>
+          <button type="submit" aria-label="Assinar newsletter">Assinar</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="comprar">
+      <h2>Compre seu passe</h2>
+      <p class="sub">Finalize sua compra em poucos cliques.</p>
+      <div class="hero-card">
+        <form id="formCompra" aria-label="Compra de passe">
+          <div style="display:grid; gap:12px; grid-template-columns: 1fr 1fr;">
+            <div>
+              <label for="nome"><strong>Nome</strong></label>
+              <input id="nome" name="nome" type="text" required style="width:100%; padding:10px; border-radius:10px; border:1px solid rgba(15,26,43,0.12);" />
+            </div>
+            <div>
+              <label for="cpf"><strong>CPF</strong></label>
+              <input id="cpf" name="cpf" type="text" required placeholder="000.000.000-00" style="width:100%; padding:10px; border-radius:10px; border:1px solid rgba(15,26,43,0.12);" />
+            </div>
+            <div>
+              <label for="plano"><strong>Plano</strong></label>
+              <select id="plano" name="plano" required style="width:100%; padding:10px; border-radius:10px; border:1px solid rgba(15,26,43,0.12);">
+                <option value="essencial">Essencial — R$ 89/mês</option>
+                <option value="fastplus" selected>Fast+ — R$ 149/mês</option>
+                <option value="corporativo">Corporativo — Sob consulta</option>
+              </select>
+            </div>
+            <div>
+              <label for="pagamento"><strong>Pagamento</strong></label>
+              <select id="pagamento" name="pagamento" required style="width:100%; padding:10px; border-radius:10px; border:1px solid rgba(15,26,43,0.12);">
+                <option value="pix">PIX</option>
+                <option value="credito">Cartão de crédito</option>
+                <option value="boleto">Boleto</option>
+              </select>
+            </div>
+          </div>
+          <div style="height:12px"></div>
+          <button class="btn btn-primary" type="submit">Finalizar compra</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="inner">
+      <div>
+        <div class="brand">
+          
+          <span>Fastbus</span>
+        </div>
+        <p class="small">O Fastbus nasce para elevar o transporte coletivo com tecnologia, conforto e respeito ao tempo das pessoas.</p>
+      </div>
+      <div>
+        <h4>Empresa</h4>
+        <ul class="small" style="list-style:none; padding:0; display:grid; gap:6px;">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#rotas">Rotas</a></li>
+          <li><a href="#planos">Planos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul class="small" style="list-style:none; padding:0; display:grid; gap:6px;">
+          <li><a href="#">Termos de uso</a></li>
+          <li><a href="#">Privacidade</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(15,26,43,0.08); padding:12px 20px; text-align:center;">
+      <span class="small">© 2025 Fastbus. Todos os direitos reservados.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Interações simples
+    const toast = (msg, kind = "info") => {
+      const el = document.createElement("div");
+      el.textContent = msg;
+      el.style.position = "fixed";
+      el.style.bottom = "20px";
+      el.style.left = "50%";
+      el.style.transform = "translateX(-50%)";
+      el.style.background = kind === "success" ? "var(--success)" : (kind === "warn" ? "var(--warning)" : "var(--navy)");
+      el.style.color = "white";
+      el.style.padding = "10px 14px";
+      el.style.borderRadius = "10px";
+      el.style.boxShadow = "var(--shadow)";
+      el.style.zIndex = "100";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    };
+
+    document.getElementById("btnExplorar").addEventListener("click", () => {
+      document.getElementById("rotas").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("btnAssinar").addEventListener("click", () => {
+      document.getElementById("planos").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("formNewsletter").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      if (!email) return toast("Digite um email válido", "warn");
+      toast("Obrigado por assinar! Em breve você receberá novidades.", "success");
+      e.target.reset();
+    });
+
+    document.getElementById("formCompra").addEventListener("submit", (e) => {
+      e.preventDefault();
+      toast("Pedido recebido! Enviamos os próximos passos por email.", "success");
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
